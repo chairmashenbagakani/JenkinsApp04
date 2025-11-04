@@ -1,0 +1,36 @@
+pipeline {
+  agent any
+  stages {
+    stage('Checkout') {
+      steps {
+        echo "Pulling code from GitHub..."
+        git branch: 'main', url: ‘https://github.com/chairmashenbagakani/JenkinsApp04.git’
+      }
+    }
+    stage('Build') {
+      steps {
+        echo "Building project..."
+        sh 'echo "Build completed at $(date)" > build_output.txt'
+      }
+    }
+    stage('Test') {
+      steps {
+        echo "Running test..."
+        sh 'cat build_output.txt'
+      }
+    }
+    stage('Deploy') {
+      steps {
+        echo "Deployment step (you can expand this later)"
+      }
+    }
+  }
+  post {
+    success {
+      echo "✅ Pipeline completed successfully."
+    }
+    failure {
+      echo "❌ Pipeline failed."
+    }
+  }
+}
